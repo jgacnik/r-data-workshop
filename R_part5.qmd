@@ -119,10 +119,10 @@ Working with data already provided by R was neat, but you will need to apply the
 Here, we will focus on plain-text rectangular files such as CSV and TSV
 
 ::: {style="font-size: 70%;"}
-Excel files are not plain text. They are read with <kbd>read_xlsx()</kbd> from the <kbd>readxl</kbd> package (Part 6)
+Excel files are not plain text: use <kbd>read_xlsx()</kbd> from <kbd>readxl</kbd> (Part 6)
 :::
 
-![Example of a simple CSV file](figures/mercury_text_data.png)
+![Example of a simple CSV file](figures/mercury_text_data.png){.nostretch fig-align="center" height="230"}
 
 ## Data import
 
@@ -131,10 +131,10 @@ Working with data already provided by R was neat, but you will need to apply the
 Here, we will focus on plain-text rectangular files such as CSV and TSV
 
 ::: {style="font-size: 70%;"}
-Excel files are not plain text. They are read with <kbd>read_xlsx()</kbd> from the <kbd>readxl</kbd> package (Part 6)
+Excel files are not plain text: use <kbd>read_xlsx()</kbd> from <kbd>readxl</kbd> (Part 6)
 :::
 
-![Same example, viewed as a table](figures/mercury_table_data.png)
+![Same example, viewed as a table](figures/mercury_table_data.png){.nostretch fig-align="center" height="230"}
 
 ## Data import with a relative path
 
