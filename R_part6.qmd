@@ -38,6 +38,10 @@ Follow the slides, but run each section in <kbd>scripts/project_demonstration.R<
 
 ::: {.column width="48%"}
 ![](figures/ljubljana_isotopes.png){.nostretch fig-align="center" width="100%"}
+
+::: {style="font-size: 50%; color: grey;"}
+Data: SLONIP, Jožef Stefan Institute (JSI). Meteorological data: ARSO, meteo.si
+:::
 :::
 
 ::: {.column width="52%"}
@@ -122,7 +126,7 @@ isotope_data <- ljubljana_clean %>%
 ## 3. Group and summarize
 
 ::: {style="font-size: 78%;"}
-Run section 4. Change the level of observation from **one month** to **one year**.
+Run section 4. Change the level of observation from **one month** to **one year**. The isotope means are weighted by precipitation, and only years with isotope data for all 12 months are kept.
 :::
 
 ```{r}
@@ -132,11 +136,12 @@ annual_summary <- ljubljana_clean %>%
   group_by(year) %>%
   summarise(
     months_with_isotopes = sum(!is.na(d18o) & !is.na(d2h)),
-    mean_d18o = mean(d18o, na.rm = TRUE),
-    mean_d2h = mean(d2h, na.rm = TRUE),
+    mean_d18o = weighted.mean(d18o, precipitation_mm, na.rm = TRUE),
+    mean_d2h = weighted.mean(d2h, precipitation_mm, na.rm = TRUE),
     annual_precipitation_mm = sum(precipitation_mm, na.rm = TRUE),
     .groups = "drop"
-  )
+  ) %>%
+  filter(months_with_isotopes == 12)
 
 head(annual_summary)
 ```
@@ -179,7 +184,7 @@ isotope_time_plot <- isotopes_long %>%
   labs(
     title = "Precipitation isotopes through time",
     x = NULL,
-    y = "Isotope value"
+    y = "Isotope value (‰)"
   ) +
   theme_minimal()
 

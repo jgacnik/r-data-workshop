@@ -9,6 +9,8 @@ This starter project accompanies Parts 5 and 6 of the Data Analysis in R worksho
 
 The `data/` folder contains the files used in both demonstrations, including the precipitation data for Part 6.
 
+Precipitation data: SLONIP, Jožef Stefan Institute (JSI). Meteorological data: ARSO, meteo.si
+
 The project folders are:
 
 - `data/` for input data;

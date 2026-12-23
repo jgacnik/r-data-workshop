@@ -32,17 +32,17 @@ Paths are directions that tell R where to look for data or place outputs on our 
 :::
 
 ::: {.fragment data-fragment-index="2"}
-R only accepts paths with forward slash character (<kbd>/</kbd>), meaning that:
+In R code, write paths with forward slashes (<kbd>/</kbd>):
 :::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 80%;"}
-- Windows paths cannot be used as is, replacement with <kbd>/</kbd> characters
+- A copied Windows path contains <kbd>\\</kbd>, which has a special meaning in R. Replace each one with <kbd>/</kbd> (or with <kbd>\\\\</kbd>)
 - Mac paths can be used as is
 :::
 
 ## Paths
 
-Use <kbd>getwd()</kbd> to **get** your *current* R working directory. This is where R currently looks for data and saves outputs to.
+Use <kbd>getwd()</kbd> to **get** your *current* R working directory. This is where R currently looks for data and saves outputs.
 
 ```{r}
 #| echo: true
@@ -67,7 +67,7 @@ There is an easier and better way to manage paths through **RStudio projects**
 ## Organizing your analysis project
 
 ::: {style="font-size: 85%;"}
-As your data analysis skill improve, tasks become larger, and supporting files start growing.
+As your data analysis skills improve, tasks become larger, and supporting files start growing.
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 80%;"}
@@ -83,11 +83,11 @@ Project organization for larger tasks/projects:
 :::
 
 ::: {.incremental style="font-size: 75%;"}
-- everything in **one project folder**, with standard **sub folders**
+- everything in **one project folder**, with standard **subfolders**
   - subfolders <kbd>data</kbd>, <kbd>scripts</kbd>, <kbd>outputs</kbd>, ...
 - use of **RStudio project file** (<kbd>.Rproj</kbd> file)
   - relative instead of absolute paths
-  - preserves specific rstudio environment and setup just for the project
+  - preserves specific RStudio environment and setup just for the project
 :::
 
 ::: {.fragment style="font-size: 80%;"}
@@ -97,7 +97,7 @@ Project organization for larger tasks/projects:
 ## Relative paths make projects portable
 
 ::: {style="font-size: 90%;"}
-We said RStudio project uses relative paths, not absolute, what does it mean?
+We said RStudio projects use relative paths, not absolute ones. What does that mean?
 :::
 
 ::: {.incremental style="font-size: 80%;"}
@@ -114,17 +114,25 @@ We said RStudio project uses relative paths, not absolute, what does it mean?
 
 ## Data import
 
-Working with data already provided by R was neat, but you will need to apply the learned concept on your data.
+Working with data already provided by R was neat, but you will need to apply these concepts to your own data.
 
-Here, we will focus on plain-text rectangular files such as CSV, TSV, and Excel files
+Here, we will focus on plain-text rectangular files such as CSV and TSV
+
+::: {style="font-size: 70%;"}
+Excel files are not plain text. They are read with <kbd>read_xlsx()</kbd> from the <kbd>readxl</kbd> package (Part 6)
+:::
 
 ![Example of a simple CSV file](figures/mercury_text_data.png)
 
 ## Data import
 
-Working with data already provided by R was neat, but you will need to apply the learned concept on your data.
+Working with data already provided by R was neat, but you will need to apply these concepts to your own data.
 
-Here, we will focus on plain-text rectangular files such as CSV, TSV, and Excel files
+Here, we will focus on plain-text rectangular files such as CSV and TSV
+
+::: {style="font-size: 70%;"}
+Excel files are not plain text. They are read with <kbd>read_xlsx()</kbd> from the <kbd>readxl</kbd> package (Part 6)
+:::
 
 ![Same example, viewed as a table](figures/mercury_table_data.png)
 
@@ -161,7 +169,7 @@ print(mercury_air, n = 7)
 ## Data import
 
 ::: {style="font-size: 90%;"}
-<kbd>read_csv()</kbd> function read the N/A cells as a text, not as a true <kbd>NA</kbd> value. We need to define what represents <kbd>NA</kbd> values using the <kbd>na</kbd> argument:
+<kbd>read_csv()</kbd> read the N/A cells as text, not as a true <kbd>NA</kbd> value. We need to define what represents <kbd>NA</kbd> values using the <kbd>na</kbd> argument:
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 100%; max-height: 400px; overflow-y: auto;"}
@@ -176,7 +184,7 @@ mercury_air
 ## Data import
 
 ::: {style="font-size: 90%;"}
-The names of columns have white space, and as it is annoying to manually rename each one using the <kbd>rename()</kbd> function. We can do it using the janitor package function <kbd>clean_names()</kbd>:
+The column names contain spaces. Renaming each one with <kbd>rename()</kbd> is tedious, so we use <kbd>clean_names()</kbd> from the <kbd>janitor</kbd> package:
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 100%; max-height: 450px; overflow-y: auto;"}
@@ -213,7 +221,7 @@ The <kbd>data/</kbd> folder also contains similarly structured files per year: <
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 85%;"}
-- Let's make a vector - <kbd>c()</kbd> - of file names, and pass it to the <kbd>read_csv()</kbd>:
+- Let's make a vector - <kbd>c()</kbd> - of file names, and pass it to <kbd>read_csv()</kbd>:
 
 ```{r}
 #| echo: true
@@ -224,7 +232,9 @@ mercury_files <- c("data/mercury_air_2022.csv",
            "data/mercury_air_2023.csv",
            "data/mercury_air_2024.csv")
 
-mercury_air_all <- read_csv(mercury_files, id = "file_name")
+mercury_air_all <- read_csv(mercury_files,
+                            id = "file_name",
+                            na = c("N/A", ""))
 mercury_air_all
 ```
 :::
@@ -245,7 +255,9 @@ mercury_files <- c("data/mercury_air_2022.csv",
            "data/mercury_air_2023.csv",
            "data/mercury_air_2024.csv")
 
-mercury_air_all <- read_csv(mercury_files, id = "file_name")
+mercury_air_all <- read_csv(mercury_files,
+                            id = "file_name",
+                            na = c("N/A", ""))
 print(mercury_air_all, n = Inf)
 ```
 :::
@@ -257,19 +269,19 @@ print(mercury_air_all, n = Inf)
 :::
 
 ::: {.fragment fragment-index="1" style="font-size: 85%;"}
-- Two arguments are used: <kbd>x</kbd> - data frame to be saved, and <kbd>file</kbd> - the location where to save it:
+- Two arguments are used: <kbd>x</kbd> - data frame to be saved, and <kbd>file</kbd> - where to save it:
 :::
 
 ::: {.fragment fragment-index="1" style="font-size: 100%;"}
 ```{r}
 #| echo: true
 #| eval: false
-write.csv(mercury_air_all, "outputs/mercury_air_all.csv")
+write_csv(mercury_air_all, "outputs/mercury_air_all.csv")
 ```
 :::
 
 ::: {.fragment fragment-index="2" style="font-size: 85%; margin-top: 1.5em;"}
-Note that the file was saved into the <kbd>outputs</kbd> sub directory of our project directory
+Note that the file was saved into the <kbd>outputs</kbd> subfolder of our project directory
 
 - Handy for saving text file outputs, figures, models, or any other output results.
 :::
@@ -307,6 +319,103 @@ data.frame(
 )
 ```
 :::
+
+## Optional exercise: does the mercury model match the measurements?
+
+::: {style="font-size: 72%;"}
+In class or as homework (about 25 minutes). In <kbd>example_project</kbd>, create a new script and save it as <kbd>scripts/mercury_model_check.R</kbd>.
+
+1. Import the three yearly files in one step and clean the column names. Check that both concentration columns are numeric.
+2. For each year, calculate the mean observed and the mean modelled concentration. Leave out stations without an observation.
+3. Put the observed and modelled values into one column with <kbd>pivot_longer()</kbd>.
+4. Draw boxplots of observed and modelled values, with one facet per year.
+5. Save the table and the plot into <kbd>outputs/</kbd>.
+
+**In this example data, are the modelled values too high or too low?**
+:::
+
+## Optional exercise: solution (1/2)
+
+::: {style="font-size: 82%;"}
+```{r}
+#| echo: true
+#| message: false
+library(tidyverse)
+library(janitor)
+
+mercury_files <- c("data/mercury_air_2022.csv",
+                   "data/mercury_air_2023.csv",
+                   "data/mercury_air_2024.csv")
+
+mercury <- read_csv(mercury_files, na = c("N/A", "")) %>%
+  clean_names()
+
+mercury_summary <- mercury %>%
+  filter(!is.na(observed_conc)) %>%
+  group_by(year) %>%
+  summarise(mean_observed = mean(observed_conc),
+            mean_modelled = mean(modelled_conc))
+
+mercury_summary
+```
+:::
+
+## Optional exercise: solution (2/2)
+
+::::::: columns
+:::: {.column width="56%"}
+::: {style="font-size: 78%;"}
+```{r}
+#| echo: true
+#| eval: false
+mercury_long <- mercury %>%
+  pivot_longer(
+    cols = c(observed_conc, modelled_conc),
+    names_to = "source",
+    values_to = "concentration",
+    values_drop_na = TRUE
+  )
+
+mercury_plot <- mercury_long %>%
+  ggplot(aes(x = source, y = concentration)) +
+  geom_boxplot() +
+  facet_wrap(~ year) +
+  labs(x = NULL, y = "Mercury in air (ng/m3)")
+mercury_plot
+
+write_csv(mercury_summary,
+          "outputs/mercury_summary.csv")
+ggsave("outputs/mercury_model_check.png",
+       mercury_plot, width = 18, height = 9,
+       units = "cm")
+```
+:::
+::::
+
+:::: {.column width="44%"}
+```{r}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 4
+mercury %>%
+  pivot_longer(
+    cols = c(observed_conc, modelled_conc),
+    names_to = "source",
+    values_to = "concentration",
+    values_drop_na = TRUE
+  ) %>%
+  ggplot(aes(x = source, y = concentration)) +
+  geom_boxplot() +
+  facet_wrap(~ year) +
+  scale_x_discrete(guide = guide_axis(angle = 45)) +
+  labs(x = NULL, y = "Mercury in air (ng/m3)")
+```
+
+::: {style="font-size: 70%;"}
+Too low: the modelled mean is below the observed mean in all three years.
+:::
+::::
+:::::::
 
 <!-- COURSE RECAP START -->
 

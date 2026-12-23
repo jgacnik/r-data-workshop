@@ -40,7 +40,7 @@ R is the statistical computing engine that runs your code. The workshop needs **
 
 1. Open the [CRAN Linux instructions](https://cloud.r-project.org/bin/linux).
 2. Select your distribution and follow its current installation instructions.
-3. On Debian or Ubuntu, the basic installation normally uses:
+3. On Debian or Ubuntu, first add the CRAN repository as described on that page, because the system's own `r-base` is often older than R 4.5. Then run:
 
    ```bash
    sudo apt update
@@ -97,9 +97,10 @@ When installation finishes, check that the packages load:
 library(tidyverse)
 library(readxl)
 library(janitor)
+head(penguins)
 ```
 
-If there are no error messages, the packages are ready.
+If there are no error messages and the last line prints a small table of penguins, the packages are ready. If R says `object 'penguins' not found`, your R is older than 4.5: install the current version from step 1.
 
 ## 4. Test the starter project
 

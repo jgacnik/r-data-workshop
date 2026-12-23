@@ -177,8 +177,9 @@ html.print-pdf .swap-area > .fragment {
   display: none !important;
 }
 
-html.print-pdf .swap-area > .fragment.fade-in[data-fragment-index="3"] {
+html.print-pdf .swap-area > .fragment:last-child {
   display: block !important;
+  position: static !important;
   opacity: 1 !important;
   visibility: visible !important;
 }

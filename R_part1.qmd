@@ -42,9 +42,9 @@ Do we really want to do this every year by hand?
 
 ## Why R?
 
-R vs python
+R vs Python
 
-Analogy: With what can you cook rice?
+Analogy: What can you cook rice with?
 
 . . .
 
@@ -118,7 +118,7 @@ Workshop materials based on:
 ##  {.transition-slide background-color="#444444"}
 
 ::: transition-title
-1\) R and R studio orientation
+1\) R and RStudio orientation
 :::
 
 ## RStudio
@@ -133,8 +133,8 @@ RStudio can:
 
 ::: {style="font-size:70%;"}
 - Write & run R code with helpful features like auto-complete and syntax highlighting
-- Enables viewing created objects (tables, graphs)
-- Files, code, graphs, outputs → all in one window
+- Show the objects you create (tables, graphs)
+- Keep files, code, graphs, and outputs in one window
 :::
 
 ## RStudio
@@ -151,7 +151,7 @@ We should open a new R script the following way:
 
 ## RStudio
 
-Finally, we have the 4 RStudio windows open, let's explain what is what
+Now all four RStudio panes are open. Let's see what each one does
 
 ::::::: {style="position: relative;"}
 ![](figures/RStudio_orientation_3.png){width="80%"}
@@ -304,7 +304,7 @@ sqrt(400)
 
 ## Creating and using objects
 
-R stores *everything* as an object - data, functions, models, output. Objects are created using the assignment operator <kbd>\<-</kbd>, shortcut for it: <kbd>Alt</kbd> + <kbd>-</kbd>
+R stores *everything* as an object - data, functions, models, output. Objects are created using the assignment operator <kbd>\<-</kbd> (shortcut: <kbd>Alt</kbd> + <kbd>-</kbd> on Windows, <kbd>Option</kbd> + <kbd>-</kbd> on Mac)
 
 ::::::::::::::: screen-only
 :::::::::: swap-area
@@ -375,9 +375,9 @@ Every object in R has a **type** (also called a **class**)
 
 ::: {.fragment data-fragment-index="1" style="font-size: 80%;"}
 - **numeric** - numbers, e.g. <kbd>144</kbd>, <kbd>3.14</kbd>
-- **character** - text (strings), e.g. <kbd>"Atlantic"</kbd>
+- **character** - text (strings), e.g. <kbd>\"Atlantic\"</kbd>
 - **logical** - <kbd>TRUE</kbd> / <kbd>FALSE</kbd>
-- **factor** - categorical data with fixed levels, e.g. <kbd>"low"</kbd>, <kbd>"medium"</kbd>, <kbd>"high"</kbd>
+- **factor** - categorical data with fixed levels, e.g. <kbd>\"low\"</kbd>, <kbd>\"medium\"</kbd>, <kbd>\"high\"</kbd>
 :::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 70%; margin-top: 1em;"}
@@ -401,7 +401,7 @@ class(new_object)
 A **vector** is a series of elements, such as numbers or characters
 
 ::: {.fragment data-fragment-index="1" style="font-size: 70%;"}
-You can create a vector and store is as an object. Creating vectors is done using the function <kbd>c()</kbd> which stands for "combine" or "concatenate":
+You can create a vector and store it as an object. Creating vectors is done using the function <kbd>c()</kbd> which stands for "combine" or "concatenate":
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 120%;"}
@@ -564,10 +564,10 @@ sum(na_vector, na.rm = TRUE)
 
 ## More complex objects
 
-Same principles shown with vectors can be used with more complex objects, such as **matrices**, **arrays**, **lists**, and **dataframes**
+Same principles shown with vectors can be used with more complex objects, such as **matrices**, **arrays**, **lists**, and **data frames**
 
 ::: {style="font-size: 90%;"}
-- **Dataframe** is the object we will focus on the most
+- **Data frame** is the object we will focus on the most
 
   ::: {.fragment style="font-size: 80%;"}
   - The same concept as an Excel table, with more defined contents
@@ -662,8 +662,8 @@ A data frame is also a collection of column vectors. The operator determines whe
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 75%;"}
-- <kbd>penguins\["bill_len"\]</kbd> returns a **one-column data frame**.
-- <kbd>penguins\[\["bill_len"\]\]</kbd> extracts the **numeric vector**.
+- <kbd>penguins\[\"bill_len\"\]</kbd> returns a **one-column data frame**.
+- <kbd>penguins\[\[\"bill_len\"\]\]</kbd> extracts the **numeric vector**.
 - <kbd>penguins\$bill_len</kbd> extracts the same vector using a convenient shortcut.
 :::
 
@@ -679,9 +679,9 @@ In short: <kbd>\[\]</kbd> keeps the **container**; <kbd>\[\[\]\]</kbd> and <kbd>
 |---|---|
 | <kbd>penguins\[1:3, 3:5\]</kbd> | A data frame containing rows 1-3 and columns 3-5 |
 | <kbd>penguins\[, 3\]</kbd> | The third column as a vector |
-| <kbd>penguins\[, "bill_len"\]</kbd> | The named column as a vector |
-| <kbd>penguins\["bill_len"\]</kbd> | A one-column data frame |
-| <kbd>penguins\[\["bill_len"\]\]</kbd> | The named column as a vector |
+| <kbd>penguins\[, \"bill_len\"\]</kbd> | The named column as a vector |
+| <kbd>penguins\[\"bill_len\"\]</kbd> | A one-column data frame |
+| <kbd>penguins\[\[\"bill_len\"\]\]</kbd> | The named column as a vector |
 | <kbd>penguins\$bill_len</kbd> | The same vector, using a named shortcut |
 
 :::
@@ -699,11 +699,11 @@ Packages contain useful functions (and sometimes data) created by the community
 ::: {.fragment data-fragment-index="1" style="font-size: 80%;"}
 - These are not included in base R
 
-- The Comprehensive R Archive Network (CRAN): packages go through a *peer-review process by statisticians and computer scientists*
+- The Comprehensive R Archive Network (CRAN): packages must pass *automated checks and a policy review by CRAN volunteers* (not a scientific peer review)
 :::
 
 ::: {.fragment data-fragment-index="2"}
-CRAN packages are installed using <kbd>install.packages()</kbd> - only once is needed
+CRAN packages are installed using <kbd>install.packages()</kbd> - you only need to do this once
 :::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 120%;"}
@@ -756,7 +756,7 @@ Once a package is loaded, you can use functions and/or data inside them:
 ```{r}
 #| echo: true
 data("diamonds") # Places data in your global environment
-head(diamonds) # Displays first six elements of an object
+head(diamonds) # Displays the first six rows
 ```
 :::
 

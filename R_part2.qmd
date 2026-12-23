@@ -29,7 +29,7 @@ library(knitr)
 ## Visualization in R
 
 ::: {style="font-size: 90%;"}
-Base R includes a function for plotting - <kbd>plot()</kbd>. Nowadays, plotting in R is most commonly done with <kbd>ggplot()</kbd> function from the <kbd>tidyverse</kbd> package.
+Base R includes a function for plotting - <kbd>plot()</kbd>. Nowadays, plotting in R is most commonly done with the <kbd>ggplot()</kbd> function from <kbd>ggplot2</kbd>, a <kbd>tidyverse</kbd> package.
 :::
 
 ::::::: columns
@@ -121,7 +121,7 @@ The *geometric object* that will represent the aesthetic mappings
 ## Visualization in <kbd>ggplot()</kbd>
 
 ::: {.fragment data-fragment-index="1" style="font-size: 80%;"}
-Let's run everything in text editor
+Let's run everything in the script editor
 :::
 
 :::::::: columns
@@ -207,13 +207,13 @@ ggplot(
 ## Visualization, geometries
 
 ::: {style="font-size: 80%;"}
-Next, we have to define what kind of **geometry** do we want to plot
+Next, we have to define what kind of **geometry** we want to plot
 :::
 
 ::::::::: columns
 :::::: {.column width="55%"}
 ::: {.fragment data-fragment-index="2" style="font-size: 70%;"}
-- Defined using different <kbd>geom\_</kbd> functions, for example: <kbd>geom_point()</kbd> (scatter plot), <kbd>geom_line()</kbd> (linegraph), <kbd>geom_boxplot()</kbd> (box plot), <kbd>geom_violin</kbd> (violin plot), etc.
+- Defined using different <kbd>geom\_</kbd> functions, for example: <kbd>geom_point()</kbd> (scatter plot), <kbd>geom_line()</kbd> (line graph), <kbd>geom_boxplot()</kbd> (box plot), <kbd>geom_violin()</kbd> (violin plot), etc.
 :::
 
 ::: {.fragment data-fragment-index="3" style="font-size: 70%;"}
@@ -254,7 +254,7 @@ ggplot(
 ## Visualization, color aesthetic
 
 ::: {style="font-size: 80%;"}
-Next, let's make a more informative plot, we would like to see if the relationship between body mass and flipper length differ by *species*
+Next, let's make the plot more informative: does the relationship between body mass and flipper length differ by *species*?
 :::
 
 :::::::: columns
@@ -305,7 +305,7 @@ Next, let's add a *linear regression* to the plot
 :::::::: columns
 ::::: {.column width="55%"}
 ::: {.fragment data-fragment-index="2" style="font-size: 70%;"}
-- Since this is a new geometry, we will add it with <kbd>geom_smooth()</kbd>. The smoothing we want is a [l]{.underline}inear [m]{.underline}odel, specified using <kbd>method = "lm"</kbd>:
+- Since this is a new geometry, we will add it with <kbd>geom_smooth()</kbd>. The smoothing we want is a [l]{.underline}inear [m]{.underline}odel, specified using <kbd>method = \"lm\"</kbd>:
 :::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 110%;"}
@@ -425,19 +425,17 @@ ggplot(
 
 ::: print-only
 ```{r}
+#| echo: true
 #| classes: webr-plot-right
 #| warning: false
 #| fig-width: 5
 #| fig-height: 2.7
-#| out-width: 550px
-#| out-height: 300px
+#| out-width: 460px
+#| out-height: 250px
 #| fig-align: center
-ggplot(
-  data = penguins,
-  mapping = aes(x = flipper_len,
-                y = body_mass)
-) +
-  geom_point(mapping = aes(color = species)) +
+ggplot(penguins, aes(x = flipper_len,
+                     y = body_mass)) +
+  geom_point(aes(color = species)) +
   geom_smooth(method = "lm")
 ```
 :::
@@ -599,7 +597,7 @@ How a distribution is visualized depends on the variable type: **categorical** o
 
 ::: {style="font-size: 80%;"}
 - **Numerical** variables can be discrete or continuous. For continuous numerical variables, *histograms* are commonly used (<kbd>geom_histogram()</kbd>).
-- Alternative to a histogram is a *density plot* (<kbd>geom_density()</kbd>)
+- An alternative to a histogram is a *density plot* (<kbd>geom_density()</kbd>)
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 110%;"}
@@ -686,7 +684,7 @@ ggplot(penguins, aes(x = species,
 ## Visualizing relationships: density plot
 
 ::: {style="font-size: 90%;"}
-We can again use the density plot using the <kbd>geom_density()</kbd> geometry
+We can again draw a density plot with the <kbd>geom_density()</kbd> geometry
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 70%;"}
@@ -736,7 +734,7 @@ ggplot(penguins, aes(x = body_mass,
 ## Visualizing relationships: 2 numerical variables
 
 ::: {style="font-size: 90%;"}
-Scatter plot is the most common way of visualizing a relationship between 2 numerical variables, using <kbd>geom_point()</kbd> geometry
+A scatter plot is the most common way of visualizing a relationship between 2 numerical variables, using the <kbd>geom_point()</kbd> geometry
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 70%;"}
@@ -755,7 +753,46 @@ ggplot(penguins, aes(x = flipper_len,
 ```
 :::
 
-## Visualizing relationships: 3 or more numerical variables
+## Exercise 1: fix the code
+
+::: {style="font-size: 75%;"}
+Run each plot in RStudio and read the message (about 10 minutes). Three give an error, one runs but does not do what was meant. Fix all four.
+:::
+
+```{r}
+#| echo: true
+#| eval: false
+# A
+ggplot(penguins, aes(x = flipper_length, y = body_mass)) + geom_point()
+
+# B
+ggplot(penguins, aes(x = flipper_len y = body_mass)) + geom_point()
+
+# C
+ggplot(penguins, aes(x = flipper_len, y = body_mass))
+  + geom_point()
+
+# D (we want blue points)
+ggplot(penguins, aes(x = flipper_len, y = body_mass)) +
+  geom_point(aes(color = "blue"))
+```
+
+## Exercise 1: solution
+
+::: {style="font-size: 62%;"}
+| | What R tells you | Fix |
+|:--|:------------------------------|:------------------------------|
+| A | `object 'flipper_length' not found` | Spelling: `flipper_len` (check with `head(penguins)`) |
+| B | `unexpected symbol in "... flipper_len y"` | A comma is missing just before the place R shows |
+| C | ``Cannot use `+` with a single argument`` | `+` belongs at the **end** of the line |
+| D | No error, but the points are red and the legend says "blue" | A fixed choice goes **outside** `aes()`: `geom_point(color = "blue")` |
+:::
+
+::: {.fragment style="font-size: 75%;"}
+Long message? The useful line usually starts with **`!`**, often near the end.
+:::
+
+## Visualizing relationships: 3 or more variables
 
 ::: {style="font-size: 80%;"}
 We can incorporate more variables into the plot by mapping them to additional aesthetics, for example <kbd>color = species</kbd> and <kbd>shape = island</kbd>
@@ -772,7 +809,7 @@ We can incorporate more variables into the plot by mapping them to additional ae
 ggplot(penguins, aes(x = flipper_len,
                      y = body_mass)) +
   geom_point(aes(color = species,
-                   shape = island))
+                 shape = island))
 ```
 :::
 ::::
@@ -794,7 +831,7 @@ ggplot(penguins, aes(x = flipper_len,
 :::::::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 90%;"}
-Plot is becoming more and more cluttered, what to do? **FACETING**
+The plot is getting cluttered. What can we do? **FACETING**
 :::
 
 ## Visualizing relationships: faceting
@@ -844,7 +881,7 @@ ggplot(penguins, aes(x = flipper_len,
 :::::::
 
 ::: {.fragment data-fragment-index="4" style="font-size: 65%;"}
-The x axis text overlaps, homework - try solving this by adjusting <kbd>theme()</kbd> parameters
+The x-axis labels overlap. Homework: try fixing this with <kbd>theme()</kbd>
 :::
 
 ## Visualizing relationships: faceting
@@ -876,7 +913,7 @@ ggplot(penguins, aes(x = flipper_len,
 ::: {.fragment data-fragment-index="4" style="font-size: 65%;"}
 - The <kbd>NA</kbd> column on the plot indicates entries with missing sex data, we have to **filter** them out
 
-- Filtering part of next presentation - **data transformation**
+- Filtering is part of the next presentation - **data transformation**
 :::
 :::::
 
@@ -927,7 +964,7 @@ ggsave(filename = "penguin_plot.png",
 ## Examples of R plots
 
 ::: {style="font-size: 80%;"}
-*Global Hg measurements of reactive Hg, modeled vs measured values* Bar plot combined with scatter plot, shapes, lines, and text labels
+*Global measurements of reactive Hg: modeled vs measured values.* Bar plot combined with scatter plot, shapes, lines, and text labels
 :::
 
 ![](figures/example_barplot.png){fig-align="center" width="58%"}
@@ -953,7 +990,7 @@ Strontium isotope ratio map of Romania
 ## Examples of R plots
 
 ::: {style="font-size: 85%;"}
-Creativity is the limit with visualization in R
+Your creativity is the only limit with visualization in R
 
 ![](figures/example_basketball.png){fig-align="center" width="55%"}
 :::

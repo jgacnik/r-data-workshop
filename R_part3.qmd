@@ -29,7 +29,7 @@ data("penguins", package = "datasets", envir = environment())
 ## Data transformation in R
 
 ::: {style="font-size: 90%;"}
-Data visualization is a great way to explore data, but the data is rarely in exact form as needed for making graphs.
+Data visualization is a great way to explore data, but the data is rarely in exactly the form needed for making graphs.
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 90%;"}
@@ -43,7 +43,7 @@ In this presentation, we will learn how to:
 
 - Group data and make grouped summary statistics
 
-- How to make data pipelines
+- Make data pipelines
 :::
 
 ## Data transformation in R
@@ -79,7 +79,7 @@ Benefits:
 ::: {.fragment data-fragment-index="2" style="font-size: 70%;"}
 Cons:
 
-- Slower than some other packages, can't handle giant data (\>1 million rows)
+- Slower than some packages (e.g. <kbd>data.table</kbd>) on very large data; the data has to fit in memory
 
 - Functions keep improving and updating - old code may not work
 :::
@@ -88,12 +88,24 @@ Cons:
 
 ## Data transformation in R
 
-Broadly, first functions studied today can be classified into these families:
+The first functions we cover today fall into two families:
 
 ::: {.fragment data-fragment-index="2" style="font-size: 80%;"}
 - Functions that operate on **rows** of a data frame
 
 - Functions that operate on **columns** of a data frame
+:::
+
+::: {.fragment data-fragment-index="3" style="font-size: 80%; margin-top: 1em;"}
+Load the packages first. This is needed in every new R session:
+:::
+
+::: {.fragment data-fragment-index="3" style="font-size: 110%;"}
+```{r}
+#| echo: true
+#| eval: false
+library(tidyverse)
+```
 :::
 
 ##  {.transition-slide background-color="#444444"}
@@ -268,15 +280,18 @@ filter(penguins, year == 2007 | 2008)
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 75%;"}
-This does not give a direct error, but does not evaluate the logic the way you want.
+No error, but not the logic you want. R reads it as <kbd>(year == 2007) \| 2008</kbd>, and any number other than 0 counts as <kbd>TRUE</kbd>.
 :::
 
-::: {.fragment data-fragment-index="2" style="font-size: 110%; max-height: 250px; overflow-y: auto;"}
+::: {.fragment data-fragment-index="2" style="font-size: 75%;"}
+All 344 rows are kept, including the year 2009. Number of rows per year in the result:
+:::
+
+::: {.fragment data-fragment-index="2" style="font-size: 110%;"}
 ```{r}
 #| echo: false
 #| eval: true
-#| max-height: 100px
-filter(penguins, year == 2007 | 2008)
+count(filter(penguins, year == 2007 | 2008), year)
 ```
 :::
 
@@ -601,7 +616,7 @@ group_by(penguins, species)
 ## Group & summarize data
 
 ::: {style="font-size: 85%;"}
-Function <kbd>summarise()</kbd> then collapses many rows into single summary value *per group*, the summary statistic can be mean, median, quartiles, etc.
+Function <kbd>summarise()</kbd> then collapses many rows into a single summary value *per group*, the summary statistic can be mean, median, quartiles, etc.
 
 If data is not grouped, the function will be used on complete data.
 :::
@@ -629,13 +644,13 @@ summarise(penguins, avg_len = mean(flipper_len))
 ## Group & summarize data
 
 ::: {style="font-size: 85%;"}
-Function <kbd>summarise()</kbd> then collapses many rows into single summary value *per group*, the summary statistic can be mean, median, quartiles, etc.
+Function <kbd>summarise()</kbd> then collapses many rows into a single summary value *per group*, the summary statistic can be mean, median, quartiles, etc.
 
 If data is not grouped, the function will be used on complete data.
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 75%;"}
-- That did not work, R does not know how to deal with <kbd>NA</kbd> values when applying summary functions
+- The result is <kbd>NA</kbd>: if one value is unknown, the mean is unknown too
 :::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 75%;"}
@@ -726,9 +741,9 @@ Solution? **Data pipelines**
 ## Data pipelines {data-auto-animate="true"}
 
 ::: {.fragment data-fragment-index="1" style="font-size: 85%;"}
-Data pipelines are a way of changing multiple operations into a clear, readable sequence using the pipe operator: <kbd>%\>%</kbd> (tidyverse) or <kbd>\|\></kbd> (base R).
+Data pipelines are a way of chaining multiple operations into a clear, readable sequence using the pipe operator: <kbd>%\>%</kbd> (tidyverse) or <kbd>\|\></kbd> (base R).
 
-A shortcut for writing the pipe operator is <kbd>ctrl</kbd> + <kbd>shift</kbd> + <kbd>M</kbd>.
+Shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> (Mac: <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>).
 :::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 70%;"}
@@ -760,9 +775,9 @@ penguins %>%
 ## Data pipelines {data-auto-animate="true"}
 
 ::: {style="font-size: 85%;"}
-Data pipelines are a way of changing multiple operations into a clear, readable sequence using the pipe operator: <kbd>%\>%</kbd> (tidyverse) or <kbd>\|\></kbd> (base R).
+Data pipelines are a way of chaining multiple operations into a clear, readable sequence using the pipe operator: <kbd>%\>%</kbd> (tidyverse) or <kbd>\|\></kbd> (base R).
 
-A shortcut for writing the pipe operator is <kbd>ctrl</kbd> + <kbd>shift</kbd> + <kbd>M</kbd>.
+Shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> (Mac: <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>).
 :::
 
 ::: {style="font-size: 70%;"}
@@ -788,16 +803,16 @@ summarise(group_by(penguins, species),
 #| eval: false
 penguins %>%
   filter(is.na(flipper_len) == FALSE) %>% 
-  group_by(species, sex)
+  group_by(species)
 ```
 :::
 
 ## Data pipelines {data-auto-animate="true"}
 
 ::: {style="font-size: 85%;"}
-Data pipelines are a way of changing multiple operations into a clear, readable sequence using the pipe operator: <kbd>%\>%</kbd> (tidyverse) or <kbd>\|\></kbd> (base R).
+Data pipelines are a way of chaining multiple operations into a clear, readable sequence using the pipe operator: <kbd>%\>%</kbd> (tidyverse) or <kbd>\|\></kbd> (base R).
 
-A shortcut for writing the pipe operator is <kbd>ctrl</kbd> + <kbd>shift</kbd> + <kbd>M</kbd>.
+Shortcut: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd> (Mac: <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>M</kbd>).
 :::
 
 ::: {style="font-size: 70%;"}
@@ -823,9 +838,13 @@ summarise(group_by(penguins, species),
 #| eval: false
 penguins %>%
   filter(is.na(flipper_len) == FALSE) %>% 
-  group_by(species, sex) %>%
+  group_by(species) %>%
   summarise(avg_len = mean(flipper_len))
 ```
+:::
+
+::: {.fragment style="font-size: 70%;"}
+- Both versions give the same result: one row per species
 :::
 
 ## Data pipelines
@@ -892,7 +911,7 @@ penguins %>%
 :::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 85%;"}
-Important functions and concepts, let's revise briefly before moving to next topics
+Important functions and concepts: let's review them briefly
 :::
 
 ## Recap
@@ -905,6 +924,48 @@ Key <kbd>dplyr</kbd> functions ([cheat sheet](https://evoldyn.gitlab.io/evomics-
 - <kbd>mutate()</kbd> - create new columns or modify existing ones using calculations or functions
 - <kbd>group_by()</kbd> + <kbd>summarise()</kbd> - aggregate by group to create summary statistics
 - <kbd>%>%</kbd> - chain steps into a pipeline
+:::
+
+## Exercise 2: from question to pipeline
+
+::: {style="font-size: 80%;"}
+**Which species is the heaviest for its flipper length?** Write one pipeline (about 10 minutes):
+
+1. start with <kbd>penguins</kbd> and keep the rows where <kbd>body_mass</kbd> is not missing
+2. create a column <kbd>g_per_mm</kbd>: body mass divided by flipper length
+3. for each species, calculate the mean and the maximum of <kbd>g_per_mm</kbd>
+:::
+
+::: {.fragment style="font-size: 80%; margin-top: 1em;"}
+**Bonus:** after steps 1 and 2, draw a boxplot of <kbd>g_per_mm</kbd> by species. Where does <kbd>%\>%</kbd> end and <kbd>+</kbd> begin?
+:::
+
+## Exercise 2: solution
+
+```{r}
+#| echo: true
+penguins %>%
+  filter(is.na(body_mass) == FALSE) %>%
+  mutate(g_per_mm = body_mass / flipper_len) %>%
+  group_by(species) %>%
+  summarise(mean_g_per_mm = mean(g_per_mm),
+            max_g_per_mm = max(g_per_mm))
+```
+
+::: {.fragment style="font-size: 75%;"}
+**Bonus:** the pipe passes data between functions, <kbd>+</kbd> adds layers to a plot
+:::
+
+::: {.fragment}
+```{r}
+#| echo: true
+#| eval: false
+penguins %>%
+  filter(is.na(body_mass) == FALSE) %>%
+  mutate(g_per_mm = body_mass / flipper_len) %>%
+  ggplot(aes(x = species, y = g_per_mm)) +
+  geom_boxplot()
+```
 :::
 
 # Next up

@@ -49,7 +49,7 @@ What makes a dataset **tidy**?
 
 - Each **observation** represents a **row**
 
-- Each **value** is a **cell**; each cell containing a single value
+- Each **value** is a **cell**; each cell contains a single value
 :::
 
 ::: {.fragment data-fragment-index="2" style="font-size: 90%;"}
@@ -176,8 +176,8 @@ billboard %>%
   pivot_longer(
     cols = starts_with("wk"),
     names_to = "week",
-    values_to = "rank",
-    )
+    values_to = "rank"
+  )
 ```
 :::
 
@@ -192,12 +192,12 @@ billboard %>%
   pivot_longer(
     cols = starts_with("wk"),
     names_to = "week",
-    values_to = "rank",
-    )
+    values_to = "rank"
+  )
 ```
 
 ::: {.fragment data-fragment-index="1" style="font-size: 85%;"}
-A lot of <kbd>NA</kbd> values in the resulting data; weeks when songs were not on billboard anymore - not really useful info - let's remove them.
+A lot of <kbd>NA</kbd> values in the resulting data; weeks when songs were not on the Billboard chart anymore - not really useful info - let's remove them.
 :::
 
 ## Data lengthening
@@ -276,7 +276,7 @@ We can further transform the obtained long data.
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 70%;"}
-- For example, it would be useful if the <kbd>week</kbd> column would contain <kbd>1, 2, 3, ...</kbd> instead of <kbd>wk1, wk2, wk3, ...</kbd>
+- For example, it would be useful if the <kbd>week</kbd> column contained <kbd>1, 2, 3, ...</kbd> instead of <kbd>wk1, wk2, wk3, ...</kbd>
 
 - Function <kbd>parse_number()</kbd>: finds the first number and keeps it, e.g. <kbd>wk12</kbd> transforms to <kbd>12</kbd>
 :::
@@ -325,7 +325,7 @@ We can further transform the obtained long data.
 :::
 
 ::: {.fragment data-fragment-index="1" style="font-size: 70%;"}
-- Finally, we could check how many songs stayed on top 100 billboard for more than a year (52 weeks)
+- Finally, we could check how many songs stayed on the Billboard Hot 100 for more than a year (52 weeks)
 :::
 
 ::::::: columns

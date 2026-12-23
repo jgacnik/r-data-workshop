@@ -4,6 +4,9 @@
 #
 # Open example_project.Rproj before running this script.
 # Run the script section by section from top to bottom.
+#
+# Data: SLONIP, Jožef Stefan Institute (JSI).
+# Meteorological data: ARSO, meteo.si
 ###############################################################################
 
 # 1. Load packages ---------------------------------------------------------
@@ -48,15 +51,19 @@ glimpse(isotope_data)
 
 # 4. Group and summarize --------------------------------------------------
 
+# Isotope means are weighted by monthly precipitation.
+# Only years with isotope data for all 12 months are kept.
+
 annual_summary <- ljubljana_clean %>%
   group_by(year) %>%
   summarise(
     months_with_isotopes = sum(!is.na(d18o) & !is.na(d2h)),
-    mean_d18o = mean(d18o, na.rm = TRUE),
-    mean_d2h = mean(d2h, na.rm = TRUE),
+    mean_d18o = weighted.mean(d18o, precipitation_mm, na.rm = TRUE),
+    mean_d2h = weighted.mean(d2h, precipitation_mm, na.rm = TRUE),
     annual_precipitation_mm = sum(precipitation_mm, na.rm = TRUE),
     .groups = "drop"
-  )
+  ) %>%
+  filter(months_with_isotopes == 12)
 
 head(annual_summary)
 
@@ -83,7 +90,7 @@ isotope_time_plot <- isotopes_long %>%
   labs(
     title = "Precipitation isotopes through time",
     x = NULL,
-    y = "Isotope value"
+    y = "Isotope value (‰)"
   ) +
   theme_minimal()
 
@@ -94,9 +101,9 @@ isotope_relationship_plot <- isotope_data %>%
   geom_point(alpha = 0.55, color = "#2C7FB8") +
   geom_smooth(method = "lm", se = FALSE, color = "#D95F0E") +
   labs(
-    title = "Relationship between d18O and d2H",
-    x = "d18O",
-    y = "d2H"
+    title = "Relationship between δ18O and δ2H",
+    x = "δ18O (‰)",
+    y = "δ2H (‰)"
   ) +
   theme_minimal()
 
